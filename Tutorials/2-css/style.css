@@ -1,3 +1,20 @@
+/* color palette: red, blue, green, yellow, pink, white, black */
+
+:root{
+ --bgr-color-1: blue;
+ --bgr-color-2: red;
+--font: white;
+--accent-1:pink;
+--accent-2:goldenrod;
+--dark: red
+}
+ 
+
+
+
+
+
+
 /* CSS reset */
 
 *{
@@ -9,13 +26,16 @@ html{
     font-size: 100%;
 }
 
-/*General CSS*/
+/* General CSS */
+html{
+    scroll-behavior: smooth;
+}
 
 body{
 
-    background-color: blue;
+    background-color:var(--bgr-color-1);
     font-family: sans-serif;
-    color: white;
+    color: var(--font);
     font-size: 1rem;
     line-height:1rem;
 }
@@ -26,12 +46,20 @@ header  {
     padding: 6rem;
     margin-bottom: 3rem;
     background-color: red;
-    border-bottom: white 3px solid;
+    border-bottom:white 3px solid;
     text-align: center;
+}
+@media(max-width: 700px){
+    header{
+        padding-left: 2rem;
+    }
 }
 
 header h1{
-    font-size: 3rem;
+    font-size: 1rem;
+    border-radius: 2rem;
+    padding: 1rem;
+    background-color: var(--accent-1);
 }
 nav{
     position: absolute;
@@ -44,7 +72,25 @@ nav a{
     color:white;
 display:inline-block;
 margin: 0 1rem;
-   
+transition: all 0.3s ease;
+}
+nav a:hover{
+    background-color: var(--accent-2);
+    transform: scale(1.3);
+}
+
+main{
+    margin: 0;
+}
+@media(max-width: 850x){
+    main{
+    margin: 2rem;
+    }
+}
+@media(max-width: 600px){
+    main{
+        margin: 0.5rem; 
+    }
 }
 
 
@@ -53,6 +99,14 @@ margin: 0 1rem;
     padding: 2rem;
     border-radius: 1rem;
     box-shadow: 0 4px 8px white
+}
+h2{
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    border-radius: 4rem;
+    padding: 1rem;
+    background-color: var(--accent-1);
 }
 .about-content, .portfolio-content, .contact-content {
     max-width: 60rem;
@@ -75,6 +129,14 @@ margin: 0 1rem;
     border-radius: 1rem;
     
 }
+iframe{
+     max-width:100%;
+    margin:0 auto;
+    display:block; 
+    border-radius: 1rem;
+    aspect-ratio: 16/9;
+}
+
 .portfolio-item h3{
     margin-top: 1rem 0;
 }  
@@ -83,11 +145,11 @@ margin: 0 1rem;
 }
 
 .about-section{
-    background-color: green;
+    background-color: var(--bgr-color-1);
 }
 
 .portfolio-section{ 
-    background-color: blue;
+    background-color: var(--bgr-color-2);
 }
 
 footer{
@@ -97,4 +159,9 @@ footer{
 }
 footer p{
     font-size: 1rem;
+}
+
+/*style classes*/
+.accent-1{
+    color: yellow;
 }
