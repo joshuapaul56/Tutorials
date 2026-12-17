@@ -202,3 +202,8 @@ footer img{
     flex: 0 1 33%;
     padding: 1rem;
 }
+.flex-container{
+    margin: 5rem;
+    padding: 5rem auto;
+    align-items: center;
+}
