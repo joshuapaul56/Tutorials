@@ -1,0 +1,167 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYrXtKky2F7i6C.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+html{
+    font-size: 100%;
+}
+
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background: white;
+    color:black;
+    font-family:'Cormorant Garamond';
+    font-size: 1rem;
+}
+.header{
+    margin:2rem;
+    padding: 2rem auto ;
+}
+.date-time {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    font-size: 12px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#date {
+    text-transform: uppercase;
+}
+
+#clock {
+    font-size: 16px;
+}
+/*Make like a profile pic*/
+
+.profile{
+    display:flex;
+    justify-content: flex-end;
+    margin:2rem;
+}
+
+
+img{
+    width:200px;
+    height: auto;
+}
+.header-top{
+    display: flex;
+    justify-self: space-between;
+    align-items: center;
+}
+
+.artist-name{
+    font-size:1rem;
+}
+.project-name{
+    margin:2rem; 
+    padding:1rem ; 
+   
+}
+.camera-btn{
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: block;
+
+    font-size: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+nav a{
+    text-decoration: none;
+    color:black;
+margin: 0 1rem;
+transition: all 0.3s ease;
+cursor: pointer;
+}
+nav a:hover{
+    color:blue
+}
+.navigation{
+    padding:2rem auto;
+}
+.paragraph{
+    margin:3rem;
+    padding:2rem 0;
+    font-size: medium;
+}
+
+.my-video {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+   aspect-ratio: 16 / 9;
+  border: 5px solid black; /* Added 'solid' and a color */
+  border-radius: 10px;
+  overflow: hidden;        /* Clips the video corners to match the border */
+  margin: 4rem auto;
+}
+.film-section, .photo-section, .contact-section{
+    margin-bottom: 5rem;
+    padding: 3rem;
+}
+.film, .photo, .contact{
+    max-width: 60rem;
+   margin:5rem auto;
+   padding: 3rem;
+
+}
+h2{
+    margin: 1rem;
+    padding: 1rem auto;
+}
+.header-section{
+    display:flex;
+    transform: translateX(-20px);
+}
+footer {
+  margin: 2rem auto;
+  padding:  0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Hides the overflowing text */
+  width: 100%;
+}
+
+.footer-section {
+  display: flex;
+  gap: 3rem;             /* Space between each repeated name */
+  margin: 0;             /* Removes default <p> browser margins */
+  width: max-content;    /* Keeps all spans on a single horizontal line */
+  animation: scroll-left 15s linear infinite;
+}
+
+.footer-section span {
+  white-space: nowrap;   /* Prevents the text from wrapping onto two lines */
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
