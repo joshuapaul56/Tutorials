@@ -1,0 +1,467 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+
+/* =================================
+   RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #030B20;
+    color: #FFFFFF;
+    font-family: 'Creepster', cursive;
+    overflow-x: hidden;
+}
+
+/* =================================
+   MAIN EXPERIENCE
+================================= */
+
+.experience {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 35px 6%;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: #030B20;
+}
+
+/* =================================
+   REALISTIC-STYLE SMOKE BACKGROUND
+================================= */
+
+.smoke-background,
+.smoke-overlay {
+    position: absolute;
+    inset: -50%;
+
+    pointer-events: none;
+}
+
+/* DENSE SMOKE CLOUDS */
+
+.smoke-background {
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            ellipse 35% 20% at 10% 75%,
+            rgba(145, 175, 225, 0.35),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 30% 25% at 30% 55%,
+            rgba(105, 145, 205, 0.30),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 40% 20% at 75% 80%,
+            rgba(130, 160, 215, 0.25),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 30% 25% at 65% 25%,
+            rgba(100, 140, 210, 0.25),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 35% 20% at 45% 90%,
+            rgba(175, 195, 235, 0.18),
+            transparent 75%
+        );
+
+    filter: blur(30px);
+    opacity: 0.9;
+
+    animation: smokeFlow 24s ease-in-out infinite alternate;
+}
+
+/* LIGHT SMOKE WISPS */
+
+.smoke-overlay {
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse 25% 12% at 20% 35%,
+            rgba(190, 210, 245, 0.24),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 30% 15% at 55% 60%,
+            rgba(120, 155, 220, 0.25),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 25% 12% at 85% 40%,
+            rgba(165, 190, 235, 0.20),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 35% 15% at 40% 85%,
+            rgba(110, 145, 205, 0.22),
+            transparent 75%
+        );
+
+    filter: blur(18px);
+    opacity: 0.8;
+
+    animation: smokeWisps 17s ease-in-out infinite alternate;
+}
+
+/* SMOKE MOVEMENT */
+
+@keyframes smokeFlow {
+
+    0% {
+        transform: translate(-7%, 5%) rotate(-5deg) scale(1);
+    }
+
+    35% {
+        transform: translate(3%, -4%) rotate(3deg) scale(1.1);
+    }
+
+    70% {
+        transform: translate(8%, 3%) rotate(-2deg) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-3%, -6%) rotate(5deg) scale(1.1);
+    }
+}
+
+@keyframes smokeWisps {
+
+    0% {
+        transform: translate(5%, 8%) rotate(4deg) scale(1.1);
+        opacity: 0.35;
+    }
+
+    50% {
+        transform: translate(-6%, -3%) rotate(-5deg) scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(3%, -8%) rotate(3deg) scale(1.2);
+        opacity: 0.5;
+    }
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+
+    font-size: 16px;
+    letter-spacing: 3px;
+
+    color: #FFFFFF;
+    opacity: 0.9;
+}
+
+/* =================================
+   MAIN CONVERSATION
+================================= */
+
+.conversation {
+    width: 100%;
+    max-width: 850px;
+
+    margin: auto;
+    padding: 80px 20px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+
+    animation: appear 2.5s ease forwards;
+}
+
+/* EYEBROW */
+
+.eyebrow {
+    font-size: 20px;
+    letter-spacing: 5px;
+
+    color: #AFCBFF;
+
+    margin-bottom: 30px;
+}
+
+/* =================================
+   MAIN TITLE
+================================= */
+
+h1,
+#question {
+    font-size: clamp(45px, 8vw, 100px);
+    font-weight: 400;
+
+    letter-spacing: 3px;
+    line-height: 1.2;
+
+    color: #FFFFFF;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.3),
+        0 0 30px rgba(120,160,255,0.5);
+
+    animation: flicker 7s infinite;
+}
+
+/* =================================
+   DESCRIPTION
+================================= */
+
+.description {
+    font-size: clamp(18px, 3vw, 25px);
+
+    line-height: 1.8;
+    letter-spacing: 1px;
+
+    color: #C7D9FF;
+
+    max-width: 600px;
+
+    margin: 25px auto 40px;
+}
+
+/* =================================
+   INTERACTION
+================================= */
+
+.interaction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* BUTTONS */
+
+button {
+    background: transparent;
+
+    color: #FFFFFF;
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    padding: 15px 35px;
+
+    font-family: 'Creepster', cursive;
+    font-size: 23px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition: all 0.5s ease;
+}
+
+button:hover {
+    background: #FFFFFF;
+    color: #071B45;
+
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+}
+
+/* =================================
+   INPUT
+================================= */
+
+input {
+    display: block;
+
+    width: 100%;
+    max-width: 420px;
+
+    padding: 15px;
+
+    background: rgba(7,27,69,0.35);
+
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.6);
+
+    outline: none;
+
+    color: #FFFFFF;
+
+    font-family: 'Creepster', cursive;
+    font-size: 23px;
+
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+input::placeholder {
+    color: #AFCBFF;
+    opacity: 0.6;
+}
+
+/* =================================
+   POEM FRAGMENTS
+================================= */
+
+.poem-fragment {
+    max-width: 700px;
+
+    font-size: clamp(28px, 5vw, 48px);
+
+    line-height: 1.5;
+    letter-spacing: 1px;
+
+    color: #FFFFFF;
+
+    margin: 25px auto;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,0.4);
+
+    animation: ghostAppear 3s ease forwards;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+
+    font-size: 16px;
+    letter-spacing: 3px;
+
+    color: #AFCBFF;
+    opacity: 0.85;
+}
+
+/* =================================
+   TEXT ANIMATIONS
+================================= */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes ghostAppear {
+
+    from {
+        opacity: 0;
+        filter: blur(15px);
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes flicker {
+
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+    }
+
+    20%, 24%, 55% {
+        opacity: 0.4;
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    .experience {
+        padding: 25px 6%;
+    }
+
+    .conversation {
+        padding: 60px 5px;
+    }
+
+    .header,
+    .footer {
+        font-size: 10px;
+        letter-spacing: 1px;
+        gap: 15px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
+
+    button {
+        font-size: 19px;
+        padding: 13px 25px;
+    }
+
+    .poem-fragment {
+        font-size: 28px;
+    }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .smoke-background,
+    .smoke-overlay,
+    h1,
+    #question {
+        animation: none;
+    }
+}
